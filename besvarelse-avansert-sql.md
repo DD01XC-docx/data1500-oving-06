@@ -14,7 +14,7 @@
     FROM Ansatt;
     ```
     **Forklaring:**
-    *   *... Skriv din forklaring her ...*
+    *   Dette god eksempel for vindu-funksjonen, som viser nummerer avhenger av hvor mye lønn tjener alle ansatter. Det vises person men største lønn men lønnsrangering 1, også 2, 3 osv.
 
 2.  **Spørring:**
     ```sql
@@ -27,23 +27,31 @@
     JOIN Kategori K ON V.KatNr = K.KatNr;
     ```
     **Forklaring:**
-    *   *... Skriv din forklaring her ...*
+    *   Vises Vare-betegnelse, Kategori,Vare-pris, og gjennompris for enhver av kategoriene, og ligger det til GjennomsnittsprisForKategori column. Det gjøres for å sammenligne gjennompris av alle varene i kategorien med en konkrete pris av konkrete varen. I tillegg, joiner vi for å vise alle kategoriene som matches med varer, hvis ikke så de varene vises ikke.
 
 ### Del 2: Lag SQL-spørringer
 
 1.  **Rangering av varer per kategori:**
     ```sql
-    -- Skriv din SQL-spørring her
+    SELECT v.betegnelse, k.navn, 
+    RANK() OVER (PARTITION BY k.navn ORDER BY v.pris DESC) AS rankPerKategori
+    FROM Vare v
+    JOIN Kategori k ON v.KatNr = k.KatNr;
     ```
 
 2.  **Løpende sum av ordrebeløp:**
     ```sql
-    -- Skriv din SQL-spørring her
+    SELECT Dato, Beløp, 
+    SUM(Beløp) OVER (ORDER BY Dato) AS LøpendeSun
+    FROM Ordre;
     ```
 
 3.  **Prosentandel av kategoriprisen:**
     ```sql
-    -- Skriv din SQL-spørring her
+    SELECT k.navn as Kategori
+    v.Betegnelse, v.pris, (v.pris / SUM(v.pris) OVER (PARTITION BY k.navn)) * 100.0 as ProsentPris
+    FROM Vare v
+    JOIN Kategori k ON v.KatNr = k.KatNr;
     ```
 
 ---
